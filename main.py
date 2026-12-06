@@ -202,7 +202,7 @@ def verify_password(pw: str, stored: str) -> bool:
 
 AUTH = {
     "username": os.environ.get("ADMIN_USERNAME", "POMP_OWNER"),
-    "password_hash": hash_password(os.environ.get("ADMIN_PASSWORD", "POMP NET MOHAMMAD")),
+    "password_hash": hash_password(os.environ["ADMIN_PASSWORD"]) if os.environ.get("ADMIN_PASSWORD") else "",
 }
 
 LOGIN_CAPTCHAS: dict[str, tuple[str, float]] = {}
