@@ -275,6 +275,9 @@ async def startup():
     await load_state()
     if not AUTH.get("password_hash"):
         raise RuntimeError("Set ADMIN_PASSWORD in the deployment environment before starting POMP NET MOHAMMAD.")
+    configured_password = os.environ.get("ADMIN_PASSWORD", "")
+    if configured_password and len(configured_password) < 16:
+        raise RuntimeError("ADMIN_PASSWORD must contain at least 16 characters.")
 
     from xhttp_siz10 import ensure_reaper
     ensure_reaper()
