@@ -1,262 +1,55 @@
-POMP NET MOHAMMAD — QUANTUM NEXUS
+# POMP NET MOHAMMAD
 
-BEYOND CONNECTION. BEYOND LIMITS.
+پنل اصلی Python/FastAPI پروژه Technamooz، با حفظ هسته و قابلیت‌های upstream و اعمال هویت بصری POMP NET MOHAMMAD.
 
-طراحی و توسعه: تیم پمپ نت محمد 
+> هسته و ماژول‌های فنی از مخزن اصلی دریافت شده‌اند؛ این پروژه بازنویسی یا شبیه‌ساز نیست.
+> فایل LICENSE و انتساب سازنده اصلی حفظ شده‌اند.
 
-<div align="center">
+## قابلیت‌های موجود در سورس
+- مدیریت کانفیگ‌های VLESS WebSocket و Trojan WebSocket
+- دو حالت XHTTP: packet-up و stream-up
+- خروجی اشتراک Clash Meta، Sing-box و لینک‌های استاندارد Xray/V2Ray
+- صفحه اشتراک وب با QR و نمایش اطلاعات مصرف/انقضا
+- ذخیره وضعیت در فایل JSON و نگهداری روی Volume
+- کنترل سرعت و محدودیت IP
+- ربات تلگرام اختیاری
+- پنل فارسی/انگلیسی
 
-<img src=".github/banner.svg" width="100%" alt="POMP NET MOHAMMAD — QUANTUM NEXUS" />
+این فهرست قابلیت‌های موجود در سورس را توصیف می‌کند؛ اتصال واقعی تونل، TLS، دامنه و عبور ترافیک باید روی سرور عمومی جداگانه آزمایش شود.
 
-<br/>
-<br/>
+## استقرار Railway
+1. همین مخزن را در Railway متصل کنید.
+2. یک Volume بسازید و Mount Path را روی `/data` قرار دهید.
+3. در Variables حداقل این مقادیر را تنظیم کنید:
+   - `ADMIN_PASSWORD`: رمز قوی اختصاصی با حداقل 16 نویسه
+   - `ADMIN_USERNAME`: اختیاری؛ پیش‌فرض `POMP_OWNER`
+   - `SECRET_KEY`: اختیاری؛ کلید تصادفی بلند
+   - `DATA_DIR=/data`
+   - `TELEGRAM_BOT_TOKEN` و `TELEGRAM_ADMIN_IDS`: اختیاری
+4. Railway مقدار `PORT` را تزریق می‌کند؛ Procfile همان پورت را اجرا می‌کند.
+5. Health check روی `/health` تعریف شده است.
 
-<a href="https://railway.com/new">
-  <img src=".github/deploy-button.svg" alt="Deploy on Railway" height="56" />
-</a>
+**امنیت:** بدون رمز مدیر، برنامه هنگام startup متوقف می‌شود. هیچ رمز پیش‌فرضی در صفحه ورود قرار داده نشده و startup کانفیگ مشتری ساختگی نمی‌سازد.
 
-<br/>
-<br/>
-
-<p>
-  <a href="LICENSE"><img src=".github/badges/license.svg" alt="License" height="38" /></a>
-  &nbsp;
-  <a href="https://github.com/XTLS/Xray-core"><img src=".github/badges/xray.svg" alt="Xray-core" height="38" /></a>
-  &nbsp;
-  <a href="https://www.typescriptlang.org"><img src=".github/badges/typescript.svg" alt="TypeScript" height="38" /></a>
-  &nbsp;
-  <a href="https://react.dev"><img src=".github/badges/react.svg" alt="React + Vite" height="38" /></a>
-</p>
-<p>
-  <img src=".github/badges/protocols.svg" alt="Protocols" height="38" />
-  &nbsp;
-  <img src=".github/badges/transports.svg" alt="Transports" height="38" />
-</p>
-
-<br/>
-<br/>
-
-**A premium, Persian-ready VPN control panel branded as POMP NET MOHAMMAD — QUANTUM NEXUS — powered by&nbsp;<a href="https://github.com/XTLS/Xray-core"><img src=".github/badges/link-xray.svg" alt="Xray-core" height="22" valign="middle" /></a>&nbsp;and shipped to&nbsp;<a href="https://railway.app"><img src=".github/badges/link-railway.svg" alt="Railway" height="22" valign="middle" /></a>&nbsp;in one click.**
-
-*Clean client links. Live stats. Gorgeous subscription pages. No config, no fuss.*
-
-</div>
-
-<br/>
-
-> [!TIP]
-> **Deploy on Railway → expose HTTP port `8080` → attach a persistent Volume at `/data` → open the panel.** See [the full Railway deployment guide](docs/RAILWAY-DEPLOYMENT.md) for network limits and production checks.
-
-<br/>
-
-<img src=".github/sections/why.svg" width="380" alt="Why POMP NET QUANTUM NEXUS" />
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-**One job, done right**
-
-No feature bloat. This panel manages **HTTP-based transports behind a TLS edge** — every link is clean, standard, and always `security=tls` on port `443`.
-
-</td>
-<td width="50%" valign="top">
-
-**Impossible to ignore**
-
-A loud **neobrutalist** UI — thick borders, hard shadows, animated icons — that looks razor-sharp on phone and desktop alike.
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-**Deploy and forget**
-
-Xray-core pulls itself on first boot and SQLite stores panel data. **A persistent Railway Volume at `/data` and a stable `JWT_SECRET` are required for production.**
-
-</td>
-<td width="50%" valign="top">
-
-**Team-friendly**
-
-The Owner adds Admins with scoped page access and personal data quotas — and every Admin only ever sees the users they created.
-
-</td>
-</tr>
-</table>
-
-<br/>
-
-<img src=".github/sections/features.svg" width="380" alt="Features" />
-
-<table>
-<tr>
-<td valign="top"><b>Dashboard</b></td>
-<td>Live CPU, RAM, Swap and Storage metrics, plus one-click Backup &amp; Restore of users, inbounds, admins and settings.</td>
-</tr>
-<tr>
-<td valign="top"><b>Users</b></td>
-<td>Rich create form, summary cards, a fully responsive table, live <b>Connected IPs</b>, and per-user actions.</td>
-</tr>
-<tr>
-<td valign="top"><b>Inbounds</b></td>
-<td>HTTP-edge and internal protocol inbounds are seeded on first boot; see the Railway deployment guide for public-network compatibility. Enable or disable only, each with a unique port and <code>/SideRail/...</code> path.</td>
-</tr>
-<tr>
-<td valign="top"><b>Activity Log</b></td>
-<td>A live timeline of every administrative event.</td>
-</tr>
-<tr>
-<td valign="top"><b>Settings &amp; Admins</b></td>
-<td>Owner and Admin roles, scoped permissions, and per-admin data quotas.</td>
-</tr>
-<tr>
-<td valign="top"><b>Subscription</b></td>
-<td>A gorgeous per-user page with a live usage chart, QR codes and a base64 subscription for clients.</td>
-</tr>
-<tr>
-<td valign="top"><b>Security</b></td>
-<td>JWT sessions, built-in rate limiting, and sniffing fully disabled to prevent the QUIC crash.</td>
-</tr>
-</table>
-
-<br/>
-
-<img src=".github/sections/deploy.svg" width="380" alt="Deploy on Railway" />
-
-**No code required. Just follow these steps:**
-
-**1. Fork this repository** — click **Fork** at the top-right to copy it to your GitHub account.
-
-**2. Create a Railway project** — head to&nbsp;<a href="https://railway.app"><img src=".github/badges/link-railwayapp.svg" alt="railway.app" height="22" valign="middle" /></a>, then **New Project → Deploy from GitHub repo**, and pick your fork.
-
-**3. Deploy** — Railway reads the `Dockerfile` and `railway.json` and builds automatically.
-
-**4. Expose port `8080`** — open **Settings → Networking → Generate Domain**, and set the port to **`8080`**.
-
-> [!IMPORTANT]
-> The panel listens on **`8080`**. Xray listeners are internal to the container and are routed through the HTTP/WebSocket edge handlers. Do not expose each Xray inbound port as a separate HTTP domain.
-
-**5. Add a persistent volume (required)** — attach a Railway **Volume** at **`/data`** so users, admins, settings and the generated session secret survive redeploys.
-
-**6. Open your panel** — visit the generated `*.up.railway.app` domain, land on the **Setup** page, and create your **Owner** account.
-
-<br/>
-
-<img src=".github/sections/env.svg" width="380" alt="Environment variables" />
-
-**Production note:** mount a persistent Railway Volume at `/data` and set a stable `JWT_SECRET`. See [Railway deployment and limitations](docs/RAILWAY-DEPLOYMENT.md).
-
-| Variable | Default | Description |
-|:--|:--|:--|
-| `PORT` | `8080` | HTTP port. **Expose this one on Railway.** |
-| `JWT_SECRET` | *auto* | Signs admin session cookies. Auto-generated and persisted if unset. |
-| `XRAY_VERSION` | `v26.11.9` | Xray-core release fetched on first boot. |
-| `SIDERAIL_DATA_DIR` | `/data` | Persistent data directory (mount a volume here). |
-| `PUBLIC_DOMAIN` | *auto* | Override for a custom domain. Falls back to `RAILWAY_PUBLIC_DOMAIN`. |
-| `XRAY_API_PORT` | `10085` | Internal Xray stats API port. |
-| `XRAY_INBOUND_BASE_PORT` | `20000` | Base port for internal inbound listeners. |
-
-<br/>
-
-<img src=".github/sections/architecture.svg" width="380" alt="Architecture" />
-
-```
-apps/
-├─ web/           React + Vite + Tailwind (neobrutalism) frontend
-│  └─ src/
-│     ├─ components/ui/   Reusable neobrutalist primitives
-│     ├─ pages/           Dashboard · Users · Inbounds · Activity · Settings · Setup · Login · Subscription
-│     └─ lib/             API client, auth context, helpers
-└─ server/        Express + Node (node:sqlite) backend
-   └─ src/
-      ├─ xray.ts          Binary fetch, process manager, traffic stats, client IPs
-      ├─ xray-config.ts   Config builder (sniffing fully disabled)
-      ├─ tunnel.ts        WS/HTTPUpgrade via net.Socket, XHTTP via http-proxy
-      ├─ links.ts         VLESS/VMess/Trojan link generation
-      ├─ inbounds.ts      Default inbound seeding + enable/disable
-      ├─ users.ts         User model, traffic reset, sub-token logic
-      ├─ auth.ts          Owner/Admin roles, permissions, sessions
-      ├─ ratelimit.ts     Rate limiting / brute-force protection
-      └─ routes.ts        Authenticated REST API
-```
-
-**How traffic flows** — TLS is terminated at the Railway edge; all client links use `security=tls` on port `443`. The Node process routes **WebSocket/HTTPUpgrade** to Xray via raw `net.Socket`, and **XHTTP** through an HTTP proxy. Railway's public edge supports HTTP/HTTPS and WebSockets. Native public UDP (including WireGuard) is not available, and only one public TCP Proxy is allowed per service instance. SOCKS5/raw HTTP proxy listeners therefore must not be advertised as publicly reachable unless a dedicated TCP proxy has actually been provisioned and tested. See [docs/RAILWAY-DEPLOYMENT.md](docs/RAILWAY-DEPLOYMENT.md).
-
-<br/>
-
-<img src=".github/sections/dev.svg" width="380" alt="Local development" />
-
-**Requires Node.js ≥ 22.5 (Node 24 recommended).**
-
+## اجرای VPS
 ```bash
-npm install     # install all workspaces
-npm run dev     # web on :5173, server on :8080 (proxied)
-
-npm run build   # production build (web + server)
-npm start       # serve API + built frontend on :8080
+python3 -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt
+export ADMIN_USERNAME='POMP_OWNER'
+export ADMIN_PASSWORD='یک-رمز-قوی-و-منحصر-به-فرد-با-حداقل-16-نویسه'
+export DATA_DIR='./data'
+uvicorn main:app --host 0.0.0.0 --port 8000
 ```
 
-<br/>
+برنامه به‌صورت پیش‌فرض روی پورت 8000 اجرا می‌شود؛ در Railway از `PORT` پلتفرم استفاده می‌کند. HTTPS/443 باید توسط reverse proxy یا TLS سرور تنظیم شود. سورس اصلی پورت اشتراک جداگانه‌ای ندارد؛ endpointهای اشتراک روی همان وب‌سرور ارائه می‌شوند.
 
-<img src=".github/sections/stars.svg" width="380" alt="Star history" />
+## هویت پروژه
+- نام نمایشی: **POMP NET MOHAMMAD**
+- پشتیبانی تلگرام: [@NovaTunneli](https://t.me/NovaTunneli)
+- اینستاگرام: [mohammad_panel_pomp_net](https://instagram.com/mohammad_panel_pomp_net)
+- یوتیوب: [pompnetmohammad_m](https://youtube.com/@pompnetmohammad_m)
+- GitHub: [POMP NET MOHAMMAD](https://github.com/uxurx7rh7e7xr73uue73e8)
 
-<a href="https://www.star-history.com/#icubaby/SideRail&Date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=icubaby/SideRail&type=Date&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=icubaby/SideRail&type=Date" />
-    <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=icubaby/SideRail&type=Date" width="80%" />
-  </picture>
-</a>
-
-<br/>
-<br/>
-
-<img src=".github/sections/support.svg" width="380" alt="Support the project" />
-
-**Countless late nights and a lot of coffee went into this.** If SideRail powers your setup, a small crypto tip goes straight back into keeping it fast, secure and free for everyone.
-
-<table>
-  <tr>
-    <td align="center" width="180"><img src=".github/badges/coin-btc.svg" alt="Bitcoin" height="34" /></td>
-    <td><code>bc1qx48j9lj989y5c9z8ewpgul2ed69mr50j97a0sk</code></td>
-  </tr>
-  <tr>
-    <td align="center"><img src=".github/badges/coin-eth.svg" alt="Ethereum" height="34" /></td>
-    <td><code>0xF2ba522fD846F83D84131D433f56F885740cFc47</code></td>
-  </tr>
-  <tr>
-    <td align="center"><img src=".github/badges/coin-ltc.svg" alt="Litecoin" height="34" /></td>
-    <td><code>ltc1qh6y8ld27fdleuy3r7gykxxg38rkawl7adzc0dw</code></td>
-  </tr>
-  <tr>
-    <td align="center"><img src=".github/badges/coin-ton.svg" alt="TON" height="34" /></td>
-    <td><code>UQBGN4jXPW44cWQ20EGWqX7sU6K4RlYbnolc3IHoT3UWtmvW</code></td>
-  </tr>
-</table>
-
-<br/>
-
-<img src=".github/sections/license.svg" width="380" alt="License & Copyright" />
-
-**SideRail is proprietary software. © 2025 icubaby — all rights reserved.**
-
-It is published for transparency and personal self-hosting only. You are welcome to fork and run your own instance, but the following are **strictly prohibited** without prior written permission:
-
-- Selling, reselling, or offering SideRail (or any derivative) as a paid product or service.
-- White-labeling or re-branding it under another name.
-- Removing or altering the **icubaby / SideRail** attribution, branding, logos, repository links, or the embedded authorship watermarks.
-- Claiming authorship of the project.
-
-The source code carries embedded authorship identifiers and watermarks used to prove origin.
-
-<a href="LICENSE"><img src=".github/badges/license-terms.svg" alt="Full license terms" height="38" /></a>
-
-<br/>
-
-<div align="center">
-
-<a href="LICENSE"><img src=".github/badges/license.svg" alt="License" height="40" /></a>
-
-</div>
+## مجوز
+این پروژه تحت مجوز MIT upstream منتشر شده است. فایل LICENSE و انتساب سازنده اصلی حذف نشده‌اند.

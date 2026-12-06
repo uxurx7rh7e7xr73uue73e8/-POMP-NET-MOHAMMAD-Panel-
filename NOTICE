@@ -1,14 +1,9 @@
-SideRail
-Copyright (c) 2025 icubaby. All rights reserved.
+POMP NET MOHAMMAD — upstream attribution
 
-This product is developed and owned by icubaby.
-Official repository: https://github.com/icubaby/SideRail
+The application core and original modules in this repository are copied from:
+https://github.com/technamooz/Panel_Technamooz_VPN
 
-This software is distributed under the SideRail Proprietary License (see the
-LICENSE file). It is published for transparency and personal self-hosting only.
+The upstream project is Copyright (c) 2026 Technamooz Team and is distributed under the MIT License.
+The original LICENSE file is preserved unchanged. This fork changes branding and deployment documentation; it does not claim authorship of the upstream core.
 
-Selling, white-labeling, or removing attribution/branding/watermarks is
-strictly prohibited without prior written permission from the author.
-
-The source code contains embedded authorship identifiers and watermarks used to
-prove origin. Tampering with them is a violation of the license.
+POMP NET MOHAMMAD branding and modifications are maintained by the POMP NET team.
